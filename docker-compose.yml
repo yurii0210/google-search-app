@@ -1,0 +1,12 @@
+services:
+  app:
+    build: .
+    container_name: google-search-app
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - SERPAPI_KEY=${SERPAPI_KEY}
+    volumes:
+      - .:/app
+      - /app/node_modules
